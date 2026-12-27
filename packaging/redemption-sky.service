@@ -1,0 +1,16 @@
+[Unit]
+Description=Redemption Sky wallpaper
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/redemption-sky run
+Environment=OMP_NUM_THREADS=2 PYTHONUNBUFFERED=1
+Restart=on-failure
+RestartSec=30
+Nice=15
+MemoryMax=600M
+NoNewPrivileges=true
+
+[Install]
+WantedBy=graphical-session.target

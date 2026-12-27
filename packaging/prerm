@@ -1,0 +1,11 @@
+#!/bin/sh
+# On removal (not on upgrade), give every logged-in user their wallpaper back.
+if [ "$1" = remove ]; then
+  for d in /run/user/*; do
+    [ -S "$d/bus" ] || continue
+    u=$(id -nu "$(basename "$d")" 2>/dev/null) || continue
+    runuser -u "$u" -- env HOME="$(getent passwd "$u" | cut -d: -f6)" XDG_RUNTIME_DIR="$d" \
+      DBUS_SESSION_BUS_ADDRESS="unix:path=$d/bus" /usr/bin/redemption-sky off >/dev/null 2>&1 || true
+  done
+fi
+exit 0
