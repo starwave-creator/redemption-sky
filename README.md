@@ -7,7 +7,9 @@ Un fondo de escritorio para Ubuntu que sigue el día real: el sol, la luna, las 
 ## Instalar
 
 ```bash
-sudo apt install ./redemption-sky_1.0.0_amd64.deb
+cd /tmp
+wget https://github.com/starwave-creator/redemption-sky/releases/latest/download/redemption-sky.deb
+sudo apt install ./redemption-sky.deb
 redemption-sky on
 ```
 
@@ -33,7 +35,7 @@ Si eliges otro fondo en Configuración, Redemption Sky se apaga solo y respeta t
 
 ## Actualizar y quitar
 
-Al actualizar, instala el `.deb` nuevo y corre `redemption-sky on`. Para quitarlo:
+Para actualizar, repite los pasos de instalación. Para quitarlo:
 
 ```bash
 redemption-sky off
@@ -57,6 +59,8 @@ journalctl --user -u redemption-sky -n 30
 make test   # compila y corre las pruebas (gcc, python3-numpy, python3-pil)
 make deb    # crea dist/redemption-sky_<versión>_amd64.deb
 ```
+
+Al publicar una versión, sube el archivo con el nombre `redemption-sky.deb` para que el enlace de instalación siga funcionando.
 
 Cómo está hecho: [docs/architecture.md](docs/architecture.md). Por qué: [docs/decisions.md](docs/decisions.md).
 
